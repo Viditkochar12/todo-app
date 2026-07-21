@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Todo Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Todo Dashboard</h1>
+
+    <button onclick="logout()" style="background:red;">
+        Logout
+    </button>
+
+    <br><br>
+
+    <input
+        type="text"
+        id="title"
+        placeholder="Enter Todo">
+
+    <button onclick="addTodo()">
+        Add Todo
+    </button>
+
+    <hr>
+
+    <div id="todoList"></div>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+
+</html>

@@ -27,7 +27,7 @@ app.use("/api/todos", todoRoutes);
 
 
 app.get("/", (req, res) => {
-  res.send("Todo App API is Running");
+    res.sendFile(path.join(__dirname, "public", "signup.html"));
 });
 
 

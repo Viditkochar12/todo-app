@@ -1,78 +1,125 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:'Poppins',sans-serif;
 }
 
 body{
-    background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+    min-height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    min-height:100vh;
+    background:linear-gradient(135deg,#4facfe,#00f2fe,#667eea);
+    background-size:300% 300%;
+    animation:bgMove 10s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
 }
 
 .container{
-    width:380px;
-    background:white;
-    padding:30px;
-    border-radius:15px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    width:420px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-radius:20px;
+    padding:35px;
+    border:1px solid rgba(255,255,255,0.25);
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 h1{
     text-align:center;
-    margin-bottom:20px;
-    color:#333;
+    color:white;
+    margin-bottom:30px;
+    font-size:38px;
+    font-weight:700;
+    letter-spacing:1px;
 }
 
 input{
     width:100%;
-    padding:12px;
-    margin:10px 0;
-    border:1px solid #ccc;
-    border-radius:8px;
+    padding:15px;
+    margin:12px 0;
+    border:none;
+    outline:none;
+    border-radius:12px;
     font-size:16px;
+    background:rgba(255,255,255,.9);
+    transition:.3s;
 }
 
 input:focus{
-    outline:none;
-    border-color:#4CAF50;
+    transform:scale(1.02);
+    box-shadow:0 0 15px rgba(255,255,255,.7);
 }
 
 button{
     width:100%;
-    padding:12px;
-    margin-top:10px;
+    padding:15px;
+    margin-top:15px;
     border:none;
-    border-radius:8px;
-    background:#4CAF50;
+    border-radius:12px;
+    background:linear-gradient(135deg,#00c853,#64dd17);
     color:white;
-    font-size:16px;
+    font-size:18px;
+    font-weight:600;
     cursor:pointer;
-    transition:0.3s;
+    transition:.3s;
 }
 
 button:hover{
-    background:#388E3C;
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+p{
+    text-align:center;
+    color:white;
+    margin-top:20px;
+    font-size:15px;
 }
 
 a{
-    color:#2196F3;
+    color:#ffe082;
     text-decoration:none;
-    font-weight:bold;
+    font-weight:600;
 }
 
 a:hover{
     text-decoration:underline;
 }
 
-p{
-    text-align:center;
-    margin-top:15px;
+hr{
+    margin:20px 0;
+    border:none;
+    border-top:1px solid rgba(255,255,255,.3);
 }
+
+/* Todo List */
 
 #todoList{
     margin-top:20px;
@@ -82,21 +129,55 @@ p{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    background:#f4f4f4;
-    padding:10px;
-    border-radius:8px;
-    margin-bottom:10px;
+    background:rgba(255,255,255,.9);
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:12px;
+    transition:.3s;
+}
+
+.todo-item:hover{
+    transform:translateX(5px);
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
 }
 
 .todo-item span{
     font-size:16px;
+    color:#333;
+    font-weight:500;
 }
 
 .delete-btn{
-    width:80px;
-    background:#e53935;
+    width:90px;
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+    padding:10px;
+    border-radius:10px;
+    color:white;
+    border:none;
+    cursor:pointer;
 }
 
 .delete-btn:hover{
-    background:#c62828;
+    background:linear-gradient(135deg,#ff1744,#d50000);
+}
+
+.logout-btn{
+    background:linear-gradient(135deg,#ff9800,#ff5722);
+}
+
+.logout-btn:hover{
+    background:linear-gradient(135deg,#fb8c00,#e64a19);
+}
+
+@media(max-width:500px){
+
+.container{
+    width:90%;
+    padding:25px;
+}
+
+h1{
+    font-size:30px;
+}
+
 }
